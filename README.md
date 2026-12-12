@@ -2,6 +2,12 @@
 
 个人与 JMU AIR LAB 沉淀的 Agent Skills 仓库，遵循通用 Agent Skills 目录规范（`skills/<skill-name>/SKILL.md`），可直接配合 Orca、Antigravity、Claude Code、Codex、Gemini CLI 等工具使用。
 
+## 已有 Skills
+
+| Skill | 定位 |
+| :--- | :--- |
+| [`wanone`](skills/wanone/SKILL.md) | 以 wanone 的思考方式、审阅标准、表达口味与决策品味协助方案选型、文档写作、内容删减与质量挑刺（不替代各代码仓的 `AGENTS.md`）。 |
+
 ## 目录结构
 
 ```text
