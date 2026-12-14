@@ -1,47 +1,38 @@
 # BoomBoomFly Skills
 
-个人与 JMU AIR LAB 沉淀的 Agent Skills 仓库，遵循通用 Agent Skills 目录规范（`skills/<skill-name>/SKILL.md`），可直接配合 Orca、Antigravity、Claude Code、Codex、Gemini CLI 等工具使用。
+个人与 JMU AIR LAB（`BoomBoomFly`）沉淀的 Agent Skills 仓库，遵循通用 Agent Skills 规范（`skills/<skill-name>/SKILL.md`），按**个人工具集 + 实验室集体记忆总线**组织，适用于 Orca、Antigravity、Claude Code、Codex、Gemini CLI 等工具。
 
 ## 已有 Skills
 
 | Skill | 定位 |
 | :--- | :--- |
-| [`wanone`](skills/wanone/SKILL.md) | 以 wanone 的思考方式、审阅标准、表达口味与决策品味协助方案选型、文档写作、内容删减与质量挑刺（不替代各代码仓的 `AGENTS.md`）。 |
+| [`wanone`](skills/wanone/SKILL.md) | wanone 个人高频工具集：涵盖编码设计、方案选型、排障、PR 审阅合入、压测取证、文档写作与子代理宪法。 |
+| [`airlab`](skills/airlab/SKILL.md) | JMU AIR LAB 集体记忆总线：协作节奏、硬件/机器人契约底线、成员 Skill 晋升与毕业冻结规约。 |
 
 ## 目录结构
 
 ```text
 skills/
-  └── <skill-name>/
-        ├── SKILL.md          # 技能定义（必填，含 YAML frontmatter）
-        ├── references/       # 按需加载的参考文档（可选）
-        └── scripts/          # 配套脚本（可选）
+  ├── wanone/                     # 个人高频工具集（按成员命名）
+  │     ├── SKILL.md              # 极薄总控与路由表
+  │     └── references/           # 按需加载专项（coding-core / review / debug / verify / write / worker / evolve）
+  └── airlab/                     # JMU AIR LAB 公共集体记忆总线
+        └── SKILL.md
 template/
-  └── SKILL.md                # 新建 Skill 的最小模板
-scripts/
-  └── link-local.ps1          # Windows 一键软链到本地各 Agent 目录
+  └── SKILL.md.tmpl               # 新建个人或实验室 Skill 的模板（.tmpl 防安装器误扫）
 ```
 
-## 新增一个 Skill
+## 安装与使用
 
-1. 在 `skills/` 下新建目录，名称使用小写字母与连字符（例如 `skills/ros2-debug/`）。
-2. 复制 `template/SKILL.md` 进去，写清楚 `name`、`description`（触发条件）和精简可执行的步骤。
-3. 提交并推送后，其他机器可通过 `npx skills add BoomBoomFly/skills` 安装。
+- **跨机器安装**（通过 `skills.sh` CLI）：
+  ```bash
+  npx skills add BoomBoomFly/skills
+  # 或个人同步镜像：npx skills add wanone111/skills
+  ```
+- **本地实时生效**：将 `skills/<skill-name>` 目录软链（Windows Junction / Linux symlink）到各 Agent 的 skills 目录（如 `~/.agents/skills`、`~/.gemini/skills`、`~/.claude/skills`、`~/.codex/skills`、`~/.cc-switch/skills` 或 Orca Bot 的 `skills/`）。
 
-## 本地直接使用（实时生效）
+## 编写与沉淀原则（铁打的 Skills，流水的成员）
 
-在 Windows PowerShell 中运行本地链接脚本，会将 `skills/` 下的每个技能通过目录联接（Junction）挂到本地 Agent 目录，修改仓库文件即可立即生效：
-
-```powershell
-# 链接到 ~/.agents/skills、~/.gemini/skills 和 ~/.claude/skills
-.\scripts\link-local.ps1 -Target all
-
-# 也可链接到指定 Orca Bot 的专属 skills 目录（例如元宝）
-.\scripts\link-local.ps1 -BotHome "$env:USERPROFILE\.orca\bots\bot"
-```
-
-## 编写原则
-
-- **短而硬**：只写能改变决策的规则与稳定步骤，不堆砌废话和易过时的细节。
-- **触发条件清晰**：`description` 明确说明“什么场景用、什么场景不用”。
-- **按需拆分**：长参考文档放 `references/`，主 `SKILL.md` 保持精简可扫读。
+- **一人一目录 + 公共总线**：成员个人高频经验放 `skills/<github-handle>/`，跨成员复用 ≥2 次且经实测验证的硬规则经周五复盘晋升入 `skills/airlab/`；成员毕业后标记 `status: alumni` 冻结只读。
+- **短而硬**：只写能改变决策的规则与稳定边界，不堆废话和易过时的仓库内部路径；能转 Lint/CI 的不留文字。
+- **按需加载**：主 `SKILL.md` 保持精简可扫读，长专项放 `references/`。
